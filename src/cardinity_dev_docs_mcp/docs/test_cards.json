@@ -1,0 +1,37 @@
+[
+  {
+    "number": "4111111111111111",
+    "brand": "Visa",
+    "test": "\\*"
+  },
+  {
+    "number": "4200000000000000",
+    "brand": "Visa",
+    "test": "3D-Secure enrolled, authorization failed"
+  },
+  {
+    "number": "4222222222222",
+    "brand": "Visa",
+    "test": "\\*"
+  },
+  {
+    "number": "5555555555554444",
+    "brand": "MasterCard",
+    "test": "\\*"
+  },
+  {
+    "number": "5454545454545454",
+    "brand": "MasterCard",
+    "test": "3D-Secure enrolled, authorization passed"
+  },
+  {
+    "number": "5454545454540018",
+    "brand": "MasterCard",
+    "test": "Returns `merchant_advice_code` parameter for [declined](#test-cases) transactions"
+  },
+  {
+    "number": "5454545454540109",
+    "brand": "MasterCard",
+    "test": "3D-Secure authorization failed, returns `threeds_status_reason` parameter"
+  }
+]

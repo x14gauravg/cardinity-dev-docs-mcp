@@ -1,0 +1,42 @@
+[
+  {
+    "platform": "woocommerce",
+    "url": "https://cardinity.com/developers/module/woocommerce",
+    "title": "Payment Plugin forWoocommerce"
+  },
+  {
+    "platform": "magento",
+    "url": "https://cardinity.com/developers/module/magento",
+    "title": "Payment Plugin forMagento"
+  },
+  {
+    "platform": "opencart",
+    "url": "https://cardinity.com/developers/module/opencart",
+    "title": "Payment Plugin forOpencart"
+  },
+  {
+    "platform": "prestashop",
+    "url": "https://cardinity.com/developers/module/prestashop",
+    "title": "Payment Plugin forPrestaShop"
+  },
+  {
+    "platform": "shopify",
+    "url": "https://cardinity.com/developers/module/shopify",
+    "title": "Payment Plugin forShopify"
+  },
+  {
+    "platform": "drupal-commerce",
+    "url": "https://cardinity.com/developers/module/drupal-commerce",
+    "title": "Payment Plugin forDrupal Commerce"
+  },
+  {
+    "platform": "easy-digital-downloads",
+    "url": "https://cardinity.com/developers/module/easy-digital-downloads",
+    "title": "Payment Plugin forEasy Digital Downloads"
+  },
+  {
+    "platform": "whmcs",
+    "url": "https://cardinity.com/developers/module/whmcs",
+    "title": "Payment Plugin forWHMCS"
+  }
+]

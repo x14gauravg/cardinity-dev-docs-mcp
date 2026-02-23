@@ -1,0 +1,527 @@
+{
+  "generated_at": "2026-02-23T09:40:05.920301+00:00",
+  "stats": {
+    "total_docs": 20,
+    "api_sections": 12,
+    "support_articles": 0,
+    "plugin_guides": 8,
+    "endpoints": 21,
+    "error_codes": 13,
+    "test_cards": 7
+  },
+  "topic_tree": {
+    "api": {
+      "overview": [
+        {
+          "title": "Introduction",
+          "path": "developers.cardinity.com/introduction.md"
+        }
+      ],
+      "authentication": [
+        {
+          "title": "Authentication",
+          "path": "developers.cardinity.com/authentication.md"
+        }
+      ],
+      "reference": [
+        {
+          "title": "With cURL, you need to pass the correct header with each request",
+          "path": "developers.cardinity.com/with-curl-you-need-to-pass-the-correct-header-with-each-request.md"
+        },
+        {
+          "title": "Example Response JSON (HTTP response code: 202, status: processing)",
+          "path": "developers.cardinity.com/example-response-json-http-response-code-202-status-processing.md"
+        }
+      ],
+      "testing": [
+        {
+          "title": "Testing",
+          "path": "developers.cardinity.com/testing.md"
+        }
+      ],
+      "payments": [
+        {
+          "title": "Payments",
+          "path": "developers.cardinity.com/payments.md"
+        }
+      ],
+      "refunds": [
+        {
+          "title": "Refunds",
+          "path": "developers.cardinity.com/refunds.md"
+        }
+      ],
+      "settlements": [
+        {
+          "title": "Settlements",
+          "path": "developers.cardinity.com/settlements.md"
+        }
+      ],
+      "voids": [
+        {
+          "title": "Voids",
+          "path": "developers.cardinity.com/voids.md"
+        }
+      ],
+      "chargebacks": [
+        {
+          "title": "Chargebacks",
+          "path": "developers.cardinity.com/chargebacks.md"
+        }
+      ],
+      "hosted-checkout": [
+        {
+          "title": "Hosted Payment Page",
+          "path": "developers.cardinity.com/hosted-payment-page.md"
+        }
+      ],
+      "payment-links": [
+        {
+          "title": "Payment links",
+          "path": "developers.cardinity.com/payment-links.md"
+        }
+      ]
+    },
+    "support": {},
+    "plugins": {
+      "woocommerce": [
+        {
+          "title": "Payment Plugin forWoocommerce",
+          "path": "cardinity.com/plugins/woocommerce.md"
+        }
+      ],
+      "magento": [
+        {
+          "title": "Payment Plugin forMagento",
+          "path": "cardinity.com/plugins/magento.md"
+        }
+      ],
+      "opencart": [
+        {
+          "title": "Payment Plugin forOpencart",
+          "path": "cardinity.com/plugins/opencart.md"
+        }
+      ],
+      "prestashop": [
+        {
+          "title": "Payment Plugin forPrestaShop",
+          "path": "cardinity.com/plugins/prestashop.md"
+        }
+      ],
+      "shopify": [
+        {
+          "title": "Payment Plugin forShopify",
+          "path": "cardinity.com/plugins/shopify.md"
+        }
+      ],
+      "drupal-commerce": [
+        {
+          "title": "Payment Plugin forDrupal Commerce",
+          "path": "cardinity.com/plugins/drupal-commerce.md"
+        }
+      ],
+      "easy-digital-downloads": [
+        {
+          "title": "Payment Plugin forEasy Digital Downloads",
+          "path": "cardinity.com/plugins/easy-digital-downloads.md"
+        }
+      ],
+      "whmcs": [
+        {
+          "title": "Payment Plugin forWHMCS",
+          "path": "cardinity.com/plugins/whmcs.md"
+        }
+      ]
+    }
+  },
+  "docs": [
+    {
+      "title": "Introduction",
+      "path": "developers.cardinity.com/introduction.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "overview",
+      "summary": "```",
+      "keywords": [
+        "api",
+        "card",
+        "introduction",
+        "oauth",
+        "sdk"
+      ],
+      "content_hash": "c94a00896f9954811fbfd6b5b3111cc4cdace21eb9eddb8a8f5b95f0e9133237",
+      "scraped_at": "2026-02-23T09:40:05.916928+00:00"
+    },
+    {
+      "title": "Authentication",
+      "path": "developers.cardinity.com/authentication.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "authentication",
+      "summary": "> Authentication Example",
+      "keywords": [
+        "authentication",
+        "card"
+      ],
+      "content_hash": "0d7865e4cbf46ceeb1e2d9522387d73ce63b75a6903012ff8100b49cf8c8c93a",
+      "scraped_at": "2026-02-23T09:40:05.916969+00:00"
+    },
+    {
+      "title": "With cURL, you need to pass the correct header with each request",
+      "path": "developers.cardinity.com/with-curl-you-need-to-pass-the-correct-header-with-each-request.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "reference",
+      "summary": "curl https://api.cardinity.com/v1/<endpoint> \\",
+      "keywords": [
+        "api",
+        "card",
+        "correct",
+        "curl",
+        "each",
+        "header",
+        "need",
+        "oauth",
+        "pass",
+        "request",
+        "the",
+        "with",
+        "you"
+      ],
+      "content_hash": "491bc5f41689da2ddbd26b15de3750fb24ca258ba97bb2510a9db164710caf58",
+      "scraped_at": "2026-02-23T09:40:05.917074+00:00"
+    },
+    {
+      "title": "Testing",
+      "path": "developers.cardinity.com/testing.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "testing",
+      "summary": "You'll receive special Consumer Key and Consumer Secret for the testing environment. Endpoint URLs are the same as used in production. All the payments made in testing environment never hit real bank ...",
+      "keywords": [
+        "3d secure",
+        "3ds",
+        "card",
+        "payment",
+        "refund",
+        "settlement",
+        "testing",
+        "void"
+      ],
+      "content_hash": "e7f9c601c0133de14054255148cc6c0d856215113aab0b0ed48bf0e220ba5e30",
+      "scraped_at": "2026-02-23T09:40:05.917150+00:00"
+    },
+    {
+      "title": "Payments",
+      "path": "developers.cardinity.com/payments.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "payments",
+      "summary": "To process a payment you have to create a new payment object. You can retrieve individual payments as well as a list of all payments. Payments are identified by a UUID.",
+      "keywords": [
+        "3d secure",
+        "3ds",
+        "api",
+        "card",
+        "oauth",
+        "payment",
+        "payments",
+        "recurring",
+        "settlement"
+      ],
+      "content_hash": "11cb6dd28a28c8ba93690fe89fdc76d57a42441706501bd37579dccc01ab1c87",
+      "scraped_at": "2026-02-23T09:40:05.918089+00:00"
+    },
+    {
+      "title": "Refunds",
+      "path": "developers.cardinity.com/refunds.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "refunds",
+      "summary": "To process a refund you have to create a new refund object. You can retrieve individual refund for a specific payment as well as a list of all refunds for a specific payment. Refunds are identified by...",
+      "keywords": [
+        "api",
+        "card",
+        "oauth",
+        "payment",
+        "refund",
+        "refunds"
+      ],
+      "content_hash": "bbc25b87c3da0647e378ddfda06ac0ab5b0d347411b3eff486fbc6079bdd6d22",
+      "scraped_at": "2026-02-23T09:40:05.918247+00:00"
+    },
+    {
+      "title": "Example Response JSON (HTTP response code: 202, status: processing)",
+      "path": "developers.cardinity.com/example-response-json-http-response-code-202-status-processing.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "reference",
+      "summary": "{",
+      "keywords": [
+        "202",
+        "api",
+        "card",
+        "code",
+        "example",
+        "http",
+        "json",
+        "oauth",
+        "payment",
+        "processing",
+        "refund",
+        "response",
+        "status"
+      ],
+      "content_hash": "0f1e26bb8047fb1e8e3a4d7552e6dc8dc91f507c2f8b5a18d49b3670a860abb9",
+      "scraped_at": "2026-02-23T09:40:05.918379+00:00"
+    },
+    {
+      "title": "Settlements",
+      "path": "developers.cardinity.com/settlements.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "settlements",
+      "summary": "To settle a payment you have to create a new settlement object. You can retrieve individual settlement for a specific payment. Settlements are identified by a UUID.",
+      "keywords": [
+        "api",
+        "card",
+        "oauth",
+        "payment",
+        "settlement",
+        "settlements"
+      ],
+      "content_hash": "47c13f7306b0c09117580dca5fd97f9050687f0483d83f6ea24b7c0b85dba271",
+      "scraped_at": "2026-02-23T09:40:05.918584+00:00"
+    },
+    {
+      "title": "Voids",
+      "path": "developers.cardinity.com/voids.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "voids",
+      "summary": "To void an authorized payment you have to create a new void object. You can retrieve individual void for a specific payment. Voids are identified by a UUID.",
+      "keywords": [
+        "api",
+        "card",
+        "oauth",
+        "payment",
+        "settlement",
+        "void",
+        "voids"
+      ],
+      "content_hash": "df2dc8a7e7e4de64e819cc8875a3c4a0060e0080403569c7c18a740d6dfc45b5",
+      "scraped_at": "2026-02-23T09:40:05.918745+00:00"
+    },
+    {
+      "title": "Chargebacks",
+      "path": "developers.cardinity.com/chargebacks.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "chargebacks",
+      "summary": "You can retrieve individual chargeback for a specific payment, a list of all chargebacks for a specific payment as well as all existing chargebacks of your processed payments. Chargebacks are identifi...",
+      "keywords": [
+        "api",
+        "card",
+        "chargeback",
+        "chargebacks",
+        "oauth",
+        "payment",
+        "refund"
+      ],
+      "content_hash": "07ec9c1f4e09510d786c881de339f4eca61d0dc46e9328ffc770d604f5e39420",
+      "scraped_at": "2026-02-23T09:40:05.919034+00:00"
+    },
+    {
+      "title": "Hosted Payment Page",
+      "path": "developers.cardinity.com/hosted-payment-page.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "hosted-checkout",
+      "summary": "All requests and responses must be signed and verified using HMAC-SHA256",
+      "keywords": [
+        "card",
+        "checkout",
+        "hosted",
+        "page",
+        "payment"
+      ],
+      "content_hash": "5e5272ab34458238256c4c22adc4d0c55764bac038ade0c8adde84c97e6b292d",
+      "scraped_at": "2026-02-23T09:40:05.919334+00:00"
+    },
+    {
+      "title": "Payment links",
+      "path": "developers.cardinity.com/payment-links.md",
+      "source_url": "https://developers.cardinity.com/api/v1/",
+      "product": "api",
+      "topic": "payment-links",
+      "summary": "To create a payment link you have to create a new payment link object. You can retrieve individual payment links and update payment link parameters. Payment links are identified by a UUID.",
+      "keywords": [
+        "api",
+        "card",
+        "checkout",
+        "links",
+        "oauth",
+        "payment"
+      ],
+      "content_hash": "73649b68f210137380e8950abf2dcec9a870bb4bf434ea17f6715fc58a17efe8",
+      "scraped_at": "2026-02-23T09:40:05.919549+00:00"
+    },
+    {
+      "title": "Payment Plugin forWoocommerce",
+      "path": "cardinity.com/plugins/woocommerce.md",
+      "source_url": "https://cardinity.com/developers/module/woocommerce",
+      "product": "plugins",
+      "topic": "woocommerce",
+      "summary": "Woocommerce • Nomupay",
+      "keywords": [
+        "card",
+        "checkout",
+        "forwoocommerce",
+        "module",
+        "payment",
+        "plugin",
+        "woocommerce"
+      ],
+      "content_hash": "3adf5ac1f20ab0e6436ed56b7af8583c9669b4d102cbd2a0a6821e683572f376",
+      "scraped_at": "2026-02-23T09:39:12.074004+00:00"
+    },
+    {
+      "title": "Payment Plugin forMagento",
+      "path": "cardinity.com/plugins/magento.md",
+      "source_url": "https://cardinity.com/developers/module/magento",
+      "product": "plugins",
+      "topic": "magento",
+      "summary": "Magento • Nomupay",
+      "keywords": [
+        "card",
+        "checkout",
+        "formagento",
+        "magento",
+        "module",
+        "payment",
+        "plugin",
+        "sdk"
+      ],
+      "content_hash": "365f5ba14a303fedcec10da0857a14d25569ee86570bb895d141076e11a13f0b",
+      "scraped_at": "2026-02-23T09:39:17.837412+00:00"
+    },
+    {
+      "title": "Payment Plugin forOpencart",
+      "path": "cardinity.com/plugins/opencart.md",
+      "source_url": "https://cardinity.com/developers/module/opencart",
+      "product": "plugins",
+      "topic": "opencart",
+      "summary": "Opencart • Nomupay",
+      "keywords": [
+        "card",
+        "checkout",
+        "foropencart",
+        "module",
+        "opencart",
+        "payment",
+        "plugin"
+      ],
+      "content_hash": "60a0e4db22120b0004a82cdf00b522379d9e84d8d2d9e97c762969bef2b02698",
+      "scraped_at": "2026-02-23T09:39:23.444344+00:00"
+    },
+    {
+      "title": "Payment Plugin forPrestaShop",
+      "path": "cardinity.com/plugins/prestashop.md",
+      "source_url": "https://cardinity.com/developers/module/prestashop",
+      "product": "plugins",
+      "topic": "prestashop",
+      "summary": "PrestaShop • Nomupay",
+      "keywords": [
+        "card",
+        "checkout",
+        "forprestashop",
+        "module",
+        "payment",
+        "plugin",
+        "prestashop",
+        "void"
+      ],
+      "content_hash": "8615c8d1d8b9fab24ae5e0e82dde93722a3cd54317aabd82a26af31dc51c61d3",
+      "scraped_at": "2026-02-23T09:39:29.218471+00:00"
+    },
+    {
+      "title": "Payment Plugin forShopify",
+      "path": "cardinity.com/plugins/shopify.md",
+      "source_url": "https://cardinity.com/developers/module/shopify",
+      "product": "plugins",
+      "topic": "shopify",
+      "summary": "Shopify • Nomupay",
+      "keywords": [
+        "api",
+        "card",
+        "checkout",
+        "forshopify",
+        "payment",
+        "plugin",
+        "shopify"
+      ],
+      "content_hash": "270cf24885142b2e3aa0809379753df729255384bfd11eb872d9ebaed750f1f1",
+      "scraped_at": "2026-02-23T09:39:35.111698+00:00"
+    },
+    {
+      "title": "Payment Plugin forDrupal Commerce",
+      "path": "cardinity.com/plugins/drupal-commerce.md",
+      "source_url": "https://cardinity.com/developers/module/drupal-commerce",
+      "product": "plugins",
+      "topic": "drupal-commerce",
+      "summary": "Drupal Commerce • Nomupay",
+      "keywords": [
+        "api",
+        "card",
+        "commerce",
+        "drupal",
+        "fordrupal",
+        "module",
+        "payment",
+        "plugin"
+      ],
+      "content_hash": "c1abe4421a6950c834e86ec3ad2d9c8f5034262a75aff9962105dff2220bcbc8",
+      "scraped_at": "2026-02-23T09:39:40.953066+00:00"
+    },
+    {
+      "title": "Payment Plugin forEasy Digital Downloads",
+      "path": "cardinity.com/plugins/easy-digital-downloads.md",
+      "source_url": "https://cardinity.com/developers/module/easy-digital-downloads",
+      "product": "plugins",
+      "topic": "easy-digital-downloads",
+      "summary": "Easy Digital Downloads • Nomupay",
+      "keywords": [
+        "api",
+        "card",
+        "digital",
+        "downloads",
+        "foreasy",
+        "module",
+        "payment",
+        "plugin"
+      ],
+      "content_hash": "181591b5186eec632b17445e1a5fd0eb58721d1c78d0c6320df025433a34e20e",
+      "scraped_at": "2026-02-23T09:39:46.732066+00:00"
+    },
+    {
+      "title": "Payment Plugin forWHMCS",
+      "path": "cardinity.com/plugins/whmcs.md",
+      "source_url": "https://cardinity.com/developers/module/whmcs",
+      "product": "plugins",
+      "topic": "whmcs",
+      "summary": "WHMCS • Nomupay",
+      "keywords": [
+        "api",
+        "card",
+        "forwhmcs",
+        "module",
+        "payment",
+        "plugin",
+        "sdk",
+        "whmcs"
+      ],
+      "content_hash": "0a631e881c17cc4ae20f37e61ebabd1585df8cad011949599a35dbb964f66fff",
+      "scraped_at": "2026-02-23T09:40:05.916580+00:00"
+    }
+  ]
+}

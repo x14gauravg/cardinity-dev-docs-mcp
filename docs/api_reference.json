@@ -1,0 +1,686 @@
+{
+  "base_url": "https://api.cardinity.com",
+  "auth_method": "OAuth 1.0 (0-legged)",
+  "content_type": "application/json",
+  "endpoints": [
+    {
+      "id": "create_payment",
+      "title": "Create new payment",
+      "method": "POST",
+      "path": "/v1/payments",
+      "description": "> Example Request",
+      "request_params": [
+        {
+          "name": "**amount**",
+          "type": "decimal",
+          "required": true,
+          "description": "Amount to charge. Only positive values are allowed. Format: `#0.00`, two decimal places precision is required. Value of `0.00` is only allowed if `settle` parameter is set to `false`"
+        },
+        {
+          "name": "**currency**",
+          "type": "string",
+          "required": true,
+          "description": "Three-letter ISO currency code representing the currency of the amount."
+        },
+        {
+          "name": "**settle**",
+          "type": "boolean",
+          "required": false,
+          "description": "Default: `true`. Indicates payment type: `true` - purchase, `false` - authorization. Purchase encapsulates authorization and settlement steps in one action."
+        },
+        {
+          "name": "**order\\_id**",
+          "type": "string",
+          "required": false,
+          "description": "Order ID provided by a merchant. Must be between 2 and 50 characters [A-Za-z0-9'.-]."
+        },
+        {
+          "name": "**description**",
+          "type": "string",
+          "required": false,
+          "description": "Payment description provided by a merchant. Maximum length 255 characters."
+        },
+        {
+          "name": "**country**",
+          "type": "string",
+          "required": true,
+          "description": "Country of a customer obtained via geolocation services or entered manually. [ISO 3166-1](https://www.iso.org/obp/ui/#search) alpha-2 country code."
+        },
+        {
+          "name": "**payment\\_method**",
+          "type": "string",
+          "required": true,
+          "description": "Can only be: `card`."
+        },
+        {
+          "name": "**payment\\_instrument**",
+          "type": "object",
+          "required": true,
+          "description": "Payment instrument representing earlier described payment\\_method. For now only `card` is supported. See object description below."
+        },
+        {
+          "name": "**threeds2\\_data**",
+          "type": "object",
+          "required": false,
+          "description": "Data required for [3DS V2 Authentication](#3d-secure-program). Check the table below for required and optional parameters for the 3DS V2 flow."
+        },
+        {
+          "name": "**statement\\_descriptor\\_suffix**",
+          "type": "string",
+          "required": false,
+          "description": "Optional text that will be displayed in the bank statement."
+        },
+        {
+          "name": "**pan**",
+          "type": "string",
+          "required": true,
+          "description": "Card number."
+        },
+        {
+          "name": "**exp\\_year**",
+          "type": "integer",
+          "required": true,
+          "description": "Expiration year. 4 digits."
+        },
+        {
+          "name": "**exp\\_month**",
+          "type": "integer",
+          "required": true,
+          "description": "Expiration month."
+        },
+        {
+          "name": "**cvc**",
+          "type": "string",
+          "required": true,
+          "description": "Card security code."
+        },
+        {
+          "name": "**holder**",
+          "type": "string",
+          "required": true,
+          "description": "Card holder's name. Max length 32 characters."
+        },
+        {
+          "name": "**notification\\_url**",
+          "type": "string",
+          "required": true,
+          "description": "Fully qualified URL to a location where 3D Secure challenge response will be sent. URL data must be encoded. Make sure to use a public address - for local development, we suggest using [`ngrok`](https://ngrok.com/). Max length 256 characters."
+        },
+        {
+          "name": "**browser\\_info**",
+          "type": "object",
+          "required": true,
+          "description": "Client browser settings, that will be used during 3DS V2 Authentication."
+        },
+        {
+          "name": "**billing\\_address**",
+          "type": "object",
+          "required": false,
+          "description": "Billing address of the cardholder."
+        },
+        {
+          "name": "**delivery\\_address**",
+          "type": "object",
+          "required": false,
+          "description": "Delivery address of the purchased product."
+        },
+        {
+          "name": "**cardholder\\_info**",
+          "type": "object",
+          "required": false,
+          "description": "Additional information about the cardholder."
+        },
+        {
+          "name": "**accept\\_header**",
+          "type": "string",
+          "required": true,
+          "description": "HTTP accept header sent from the cardholder's browser."
+        },
+        {
+          "name": "**browser\\_language**",
+          "type": "string",
+          "required": true,
+          "description": "The cardholder's browser language as defined in [IETF BCP 47](https://tools.ietf.org/html/bcp47). Returned from [`navigator.language`](https://developer.mozilla.org/en-US/docs/Web/API/NavigatorLanguage/language) property. Must not exceed 8 characters."
+        },
+        {
+          "name": "**screen\\_width**",
+          "type": "integer",
+          "required": true,
+          "description": "The screen width of the cardholder's browser. Value is obtained from the [`screen.width`](https://developer.mozilla.org/en-US/docs/Web/API/Screen/width) property."
+        },
+        {
+          "name": "**screen\\_height**",
+          "type": "integer",
+          "required": true,
+          "description": "The screen height of the cardholder's browser. Value is obtained from the [`screen.height`](https://developer.mozilla.org/en-US/docs/Web/API/Screen/height) property."
+        },
+        {
+          "name": "**challenge\\_window\\_size**",
+          "type": "string",
+          "required": true,
+          "description": "Dimensions of the challenge window to be displayed to the cardholder. Supported values: `250x400`, `390x400`, `500x600`, `600x400`, `full-screen`."
+        },
+        {
+          "name": "**user\\_agent**",
+          "type": "string",
+          "required": true,
+          "description": "The User-Agent provided by the cardholder's browser."
+        },
+        {
+          "name": "**color\\_depth**",
+          "type": "integer",
+          "required": true,
+          "description": "The screen color depth of the cardholder's browser. Obtained using the [`screen.colorDepth`](https://developer.mozilla.org/en-US/docs/Web/API/Screen/colorDepth) property. Accepted values: `1`, `4`, `8`, `15`, `16`, `24`, `32`, `48`."
+        },
+        {
+          "name": "**time\\_zone**",
+          "type": "integer",
+          "required": true,
+          "description": "The time difference between UTC time cardholder's browser time in minutes. Value is obtained from the [`getTimezoneOffset()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/getTimezoneOffset) method. Note that the offet is positive if the local time zone is behind UTC and negative if it is ahead (For example, for UTC -5 timezone allowed values are `300` and `+300`, and for UTC +5 timezone allowed value is `-300`)."
+        },
+        {
+          "name": "**ip\\_address**",
+          "type": "string",
+          "required": false,
+          "description": "IP address of the cardholder's browser."
+        },
+        {
+          "name": "**javascript\\_enabled**",
+          "type": "boolean",
+          "required": false,
+          "description": "Indicates whether JavaScript is enabled in the cardholder's browser. Default `true`"
+        },
+        {
+          "name": "**java\\_enabled**",
+          "type": "boolean",
+          "required": false,
+          "description": "Indicates whether Java is enabled in the cardholder's browser. Default `false`"
+        },
+        {
+          "name": "**address\\_line1**",
+          "type": "string",
+          "required": true,
+          "description": "First line of the address. Maximum length is 50 characters."
+        },
+        {
+          "name": "**address\\_line2**",
+          "type": "string",
+          "required": false,
+          "description": "Second line of the address. Maximum length is 50 characters."
+        },
+        {
+          "name": "**address\\_line3**",
+          "type": "string",
+          "required": false,
+          "description": "Third line of the address. Maximum length is 50 characters."
+        },
+        {
+          "name": "**city**",
+          "type": "string",
+          "required": true,
+          "description": "City of the address. Maximum length is 50 characters."
+        },
+        {
+          "name": "**country**",
+          "type": "string",
+          "required": true,
+          "description": "Country of the address. Must be a [ISO 3166-1](https://www.iso.org/obp/ui/#search) alpha-2 country code."
+        },
+        {
+          "name": "**postal\\_code**",
+          "type": "string",
+          "required": true,
+          "description": "Postal code of the address. Maximum length is 16 characters."
+        },
+        {
+          "name": "**state**",
+          "type": "string",
+          "required": false,
+          "description": "State of the address. Maximum length is 3 characters. Must be a country subdivision code defined in ISO 3166-2."
+        },
+        {
+          "name": "**email\\_address**",
+          "type": "string",
+          "required": true,
+          "description": "Email address of the cardholder. Max length 254 characters."
+        },
+        {
+          "name": "**mobile\\_phone\\_number**",
+          "type": "string",
+          "required": true,
+          "description": "Mobile phone number provided by the cardholder. Max length 20 characters."
+        },
+        {
+          "name": "**work\\_phone\\_number**",
+          "type": "string",
+          "required": true,
+          "description": "Work phone number provided by the cardholder. Max length 20 characters."
+        },
+        {
+          "name": "**home\\_phone\\_number**",
+          "type": "string",
+          "required": true,
+          "description": "Home phone number provided by the cardholder. Max length 20 characters."
+        }
+      ],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Payment;\nuse Cardinity\\Exception;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET', \n]);\n\n$method = new Payment\\Create([\n    'amount' => 50.00,\n    'currency' => 'EUR',\n    'settle' => false,\n    'description' => 'some description',\n    'order_id' => '12345678',\n    'country' => 'LT',\n    'payment_method' => Payment\\Create::CARD,\n    'payment_instrument' => [\n        'pan' => '4111111111111111',\n        'exp_year' => 2021,\n        'exp_month' => 12,\n        'cvc' => '456',\n        'holder' => 'Mike Dough'\n    ],\n    'threeds2_data' =>  [\n        \"notification_url\" => \"your_url_for_handling_callback\", \n        \"browser_info\" => [\n            \"accept_header\" => \"text/html\",\n            \"browser_language\" => \"en-US\",\n            \"screen_width\" => 600,\n            \"screen_height\" => 400,\n            'challenge_window_size' => \"600x400\",\n            \"user_agent\" => \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:21.0) Gecko/20100101 Firefox/21.0\",\n            \"color_depth\" => 24,\n            \"time_zone\" => -60\n        ],\n    ],\n]);\n\n/**\n* In case payment could not be processed exception will be thrown.\n* In this example only Declined and ValidationFailed exceptions are handled. However there is more of them.\n* See Error Codes section for detailed list.\n*/\ntry {\n    /** @type Cardinity\\Method\\Payment\\Payment */\n    $payment = $client->call($method);\n    $status = $payment->getStatus();\n\n    if ($status == 'approved') {\n      // Payment is approved\n    } elseif ($status == 'pending') {\n      // get data required to finalize payment\n      $creq = $payment->getThreeds2Data()->getCreq();\n      $paymentId = $payment->getId();\n      // finalize process should be done here.\n    }\n} catch (Exception\\Declined $exception) {\n    /** @type Cardinity\\Method\\Payment\\Payment */\n    $payment = $exception->getResult();\n    $status = $payment->getStatus(); // value will be 'declined'\n    $errors = $exception->getErrors(); // list of errors occurred\n} catch (Exception\\ValidationFailed $exception) {\n    /** @type Cardinity\\Method\\Payment\\Payment */\n    $payment = $exception->getResult();\n    $status = $payment->getStatus(); // value will be 'declined'\n    $errors = $exception->getErrors(); // list of errors occurred\n}\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nPayment payment = new Payment();\npayment.setAmount(new BigDecimal(10));\npayment.setCurrency(\"EUR\");\npayment.setCountry(\"LT\");\npayment.setPaymentMethod(Payment.Method.CARD);\nCard card = new Card();\ncard.setPan(\"4111111111111111\");\ncard.setCvc(123);\ncard.setExpYear(2021);\ncard.setExpMonth(1);\ncard.setHolder(\"John Doe\");\npayment.setPaymentInstrument(card);\n\n// Set threeds2Data to enable 3D Secure V2 flow\nThreeds2Data threeds2Data = new Threeds2Data();\n// Populate threeds2Data object with available data\npayment.setThreeds2Data(threeds2Data);\n\nResult<Payment> result = client.createPayment(payment);\n\n/** Request was valid and payment was approved. */\nif (result.isValid() && result.getItem().getStatus() == Payment.Status.APPROVED) {\n    UUID paymentId = result.getItem().getId();\n    // proceed with successful payment flow\n}\n\n/** Request was valid but payment requires additional authentication. */\nelse if (result.isValid() && result.getItem().getStatus() == Payment.Status.PENDING) {\n    UUID paymentId = result.getItem().getId();\n    String acsURL = result.getItem().getThreeds2AuthorizationInformation().getAcsUrl();\n    String challengeRequest = result.getItem().getThreeds2AuthorizationInformation().getCReq();\n    // redirect customer to ACS server for 3D Secure authentication\n}\n\n/** Request was valid but payment was declined. */\nelse if (result.isValid()) {\n    String declineReason = result.getItem().getError();\n    // proceed with declined payment flow\n}\n\n/** Request was invalid. Possible reasons: wrong credentials, unsupported currency, suspended account, etc. */\nelse {\n    CardinityError error = result.getCardinityError();\n    // log error details for debugging\n    // proceed with error handling flow\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments \\\n-H \"Content-Type: application/json\" \\\n-H \"Authorization: OAuth <OAuth Details>\" \\\n-d '{\n    \"amount\": \"50.00\",\n    \"currency\": \"EUR\",\n    \"settle\": false,\n    \"description\": \"some description\",\n    \"order_id\": \"12345678\",\n    \"country\": \"LT\",\n    \"payment_method\": \"card\",\n    \"payment_instrument\": {\n        \"pan\": \"4111111111111111\",\n        \"exp_year\": 2021,\n        \"exp_month\": 11,\n        \"cvc\": \"999\",\n        \"holder\": \"Mike Dough\"\n    },\n    \"threeds2_data\": {\n        \"notification_url\": \"https://www.myonlineshop.com/callback/3dsv2\",\n        \"browser_info\": {\n            \"accept_header\": \"text/html\",\n            \"browser_language\": \"en-US\",\n            \"screen_width\": 1920,\n            \"screen_height\": 1040,\n            \"challenge_window_size\": \"full-screen\",\n            \"user_agent\": \"Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:21.0) Gecko/20100101 Firefox/21.0\",\n            \"color_depth\": 24,\n            \"time_zone\": -60\n        }\n    }\n}'\n\n# Response JSON\n{\n    \"id\": \"90095d47-11bb-468b-8764-fd4fbb49a9f9\",\n    \"amount\": \"50.00\",\n    \"currency\": \"EUR\",\n    \"created\": \"2014-12-19T11:52:53Z\",\n    \"type\": \"authorization\",\n    \"live\": false,\n    \"status\": \"approved\",\n    \"order_id\": \"12345678\",\n    \"description\": \"some description\",\n    \"country\": \"LT\",\n    \"payment_method\": \"card\",\n    \"payment_instrument\": {\n        \"card_brand\": \"Visa\",\n        \"pan\": \"1111\",\n        \"exp_year\": 2021,\n        \"exp_month\": 11,\n        \"holder\": \"Mike Dough\"\n    }\n}",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst Payment = Cardinity.payment()\n\nconst purchase = new Payment({\n    'amount': '50.00',\n    'currency': 'EUR',\n    'settle': true,\n    'description': 'Payment from NodeJS',\n    'order_id': 'NodeJS1',\n    'country': 'LT',\n    'payment_method': 'card',\n    'payment_instrument': {\n        'pan': '5555555555554444',\n        'exp_year': 2022,\n        'exp_month': 2,\n        'cvc': '222',\n        'holder': 'John Doe',\n    },\n    'threeds2_data': {\n        'notification_url': 'https://www.myonlineshop.com/callback/3dsv2',\n        'browser_info': {\n            'accept_header': 'text/html',\n            'browser_language': 'en-US',\n            'screen_width': 1920,\n            'screen_height': 1040,\n            'challenge_window_size': '500x600',\n            'user_agent': 'Mozilla/5.0 (X11; Ubuntu; Linux x86_64; rv:21.0) Gecko/20100101 Firefox/21.0',\n            'color_depth': 24,\n            'time_zone': -60,\n            'ip_address': '192.168.0.1',\n            'javascript_enabled': true,\n            'java_enabled': false\n        }\n    }\n});\n// check if there is any data validation errors.\nif (purchase.errors) {\n    // show errors or print errors to logs here.\n} else {\n    const client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\n    client.call(purchase).then(function(response){\n        if (response.status == 'approved') {\n            // handle approved payment\n        } else if (response.status == 'pending') {\n            res.setHeader('Content-Type', 'text/html');\n            form = '<html><head>'+\n                '<title>3-D Secure Example</title>'+\n                '<script type=\"text/javascript\">'+\n                +'function OnLoadEvent(){'+\n                    // Make the form post as soon as it has been loaded.\n                    +'document.ThreeDForm.submit();'+\n                +'}'+\n                '</script>'+\n                '</head>'+\n                '<body onload=\"OnLoadEvent();\">'+\n                '<form name=\"ThreeDForm\" method=\"POST\" action=\"'+ response.threeds2_data.acs_url +'\">'+\n                    '<button type=submit>Click Here</button>'+\n                    '<input name=\"creq\" value=\"'+ response.threeds2_data.creq +'\" />' +\n                    '<input type=\"hidden\" name=\"threeDSSessionData\" value=\"'+ \n                        response.id +'\" />'+\n                '</form>'+\n                '</body></html>';\n            res.end(form);\n        } else {\n            res.setHeader('Content-Type', 'text/plain')\n            res.end(JSON.stringify(response, null, 2))\n        }\n    }).catch(function(error){\n        // Deal with error\n    });\n}"
+      }
+    },
+    {
+      "id": "create_recurring",
+      "title": "Create recurring payment",
+      "method": "POST",
+      "path": "/v1/payments",
+      "description": "> Example Request",
+      "request_params": [
+        {
+          "name": "**amount**",
+          "type": "decimal",
+          "required": true,
+          "description": "Amount to charge. Only positive values are allowed. Format: `#0.00`, two decimal places precision is required."
+        },
+        {
+          "name": "**currency**",
+          "type": "string",
+          "required": true,
+          "description": "Three-letter ISO currency code representing the currency of the amount."
+        },
+        {
+          "name": "**settle**",
+          "type": "boolean",
+          "required": false,
+          "description": "Default: `true`. Indicates payment type: `true` - purchase, `false` - authorization. Purchase encapsulates authorization and settlement steps in one action."
+        },
+        {
+          "name": "**order\\_id**",
+          "type": "string",
+          "required": false,
+          "description": "Order ID provided by a merchant. Must be between 2 and 50 characters [A-Za-z0-9'.-]."
+        },
+        {
+          "name": "**description**",
+          "type": "string",
+          "required": false,
+          "description": "Payment description provided by a merchant. Maximum length 255 characters."
+        },
+        {
+          "name": "**country**",
+          "type": "string",
+          "required": true,
+          "description": "Country of a customer obtained via geolocation services or entered manually. [ISO 3166-1](https://www.iso.org/obp/ui/#search) alpha-2 country code."
+        },
+        {
+          "name": "**payment\\_method**",
+          "type": "string",
+          "required": true,
+          "description": "Can only be: `recurring`."
+        },
+        {
+          "name": "**payment\\_instrument**",
+          "type": "object",
+          "required": true,
+          "description": "Payment instrument representing earlier described payment\\_method. See object description below."
+        },
+        {
+          "name": "**payment\\_id**",
+          "type": "string",
+          "required": true,
+          "description": "ID of the successful payment in the past."
+        }
+      ],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Payment;\nuse Cardinity\\Exception;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Payment\\Create([\n    'amount' => 50.00,\n    'currency' => 'EUR',\n    'settle' => false,\n    'description' => 'some description',\n    'order_id' => '12345678',\n    'country' => 'LT',\n    'payment_method' => Payment\\Create::RECURRING,\n    'payment_instrument' => [\n        'payment_id' => $paymentId\n    ],\n]);\n\n/**\n* In case payment could not be processed exception will be thrown.\n* In this example only Declined exception is handled. However there is more of them.\n* See Error Codes section for detailed list.\n*/\ntry {\n    /** @type Cardinity\\Method\\Payment\\Payment */\n    $payment = $client->call($method);\n} catch (Exception\\Declined $exception) {\n    /** @type Cardinity\\Method\\Payment\\Payment */\n    $payment = $exception->getResult();\n    $status = $payment->getStatus(); // value will be 'declined'\n    $errors = $exception->getErrors(); // list of errors occurred\n}\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nPayment payment = new Payment();\npayment.setAmount(new BigDecimal(10));\npayment.setCurrency(\"EUR\");\npayment.setCountry(\"LT\");\npayment.setPaymentMethod(Payment.Method.RECURRING);\nRecurring recurringPayment = new Recurring();\n// set to ID of a previous payment\nrecurringPayment.setPaymentId(previousPaymentId);\npayment.setPaymentInstrument(recurringPayment);\n\nResult<Payment> result = client.createPayment(payment);\n\n/** Request was valid and payment was approved. */\nif (result.isValid() && result.getItem().getStatus() == Payment.Status.APPROVED) {\n    UUID paymentId = result.getItem().getId();\n    // proceed with successful payment flow\n}\n\n/** Request was valid but payment was declined. */\nelse if (result.isValid()) {\n    String declineReason = result.getItem().getError();\n    // proceed with declined payment flow\n}\n\n/** Request was invalid. */\nelse {\n    CardinityError error = result.getCardinityError();\n    // log error details for debugging\n    // proceed with error handling flow\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments \\\n-H \"Content-Type: application/json\" \\\n-H \"Authorization: OAuth <OAuth Details>\" \\\n-d '{\n    \"amount\": \"50.00\",\n    \"currency\": \"EUR\",\n    \"settle\": false,\n    \"description\": \"some description\",\n    \"order_id\": \"12345678\",\n    \"country\": \"LT\",\n    \"payment_method\": \"recurring\",\n    \"payment_instrument\": {\n        \"payment_id\": \"ba3119f2-9a73-11e4-89d3-123b93f75cba\"\n    }\n}'\n\n# Response JSON\n{\n    \"id\": \"ba31174a-9a73-11e4-89d3-123b93f75cba\",\n    \"amount\": \"50.00\",\n    \"currency\": \"EUR\",\n    \"created\": \"2014-12-19T11:52:53Z\",\n    \"type\": \"authorization\",\n    \"live\": false,\n    \"status\": \"approved\",\n    \"order_id\": \"12345678\",\n    \"description\": \"some description\",\n    \"country\": \"LT\",\n    \"payment_method\": \"card\",\n    \"payment_instrument\": {\n        \"card_brand\": \"Visa\",\n        \"pan\": \"1111\",\n        \"exp_year\": 2021,\n        \"exp_month\": 11,\n        \"holder\": \"Mike Dough\"\n    }\n}",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst Recurring = Cardinity.recurring()\n\nconst recurring = new Recurring({\n    \"amount\": \"50.00\",\n    \"currency\": \"EUR\",\n    \"settle\": false,\n    \"description\": \"some description\",\n    \"order_id\": \"12345678\",\n    \"country\": \"LT\",\n    \"payment_instrument\": {\n        \"payment_id\": \"INITAL_PAYMENT_ID\",\n    },\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(recurring).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "get_payment",
+      "title": "Get existing payment",
+      "method": "GET",
+      "path": "/v1/payments/{PAYMENT_ID}",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Payment;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Payment\\Get($payment->getId());\n/** @type Cardinity\\Method\\Payment\\Payment */\n$payment = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<Payment> result = client.getPayment(paymentId);\nif (result.isValid()) {\n    Payment payment = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/cb5e1c95-7685-4499-a2b1-ae0f28297b92 \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst GetPayment = Cardinity.getPayment()\n\nconst payments = new GetPayment({\n    \"id\": \"PAYMENT_UUID\",\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(payments).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "get_all_payments",
+      "title": "Get all payments",
+      "method": "GET",
+      "path": "/v1/payments",
+      "description": "> Example Request",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Payment;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Payment\\GetAll();\n$result = $client->call($method);\n/** @type Cardinity\\Method\\Payment\\Payment */\n$payment = $result[0];\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<List<Payment>> result = client.getPayments();\nif (result.isValid()) {\n    List<Payment> payments = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"\n\n# Response JSON\n[\n   {\n      \"id\": \"cb5e1c95-7685-4499-a2b1-ae0f28297b92\",\n      \"amount\": \"20.00\",\n      \"currency\": \"EUR\",\n      \"created\": \"2014-12-17T09:46:11Z\",\n      \"type\": \"authorization\",\n      \"live\": false,\n      \"description\": \"some description\",\n      \"status\": \"declined\",\n      \"error\": \"33333: 3D Secure Authorization Failed.\",\n      \"country\": \"LT\",\n      \"payment_method\": \"card\",\n      \"payment_instrument\":{\n         \"card_brand\": \"Visa\",\n         \"pan\": \"0006\",\n         \"exp_year\": 2017,\n         \"exp_month\": 5,\n         \"holder\": \"John Smith\"\n      }\n   },\n   {\n      \"id\": \"1379c6bb-dcd9-4669-8846-85a278c2aa7f\",\n      \"amount\": \"20.00\",\n      \"currency\": \"EUR\",\n      \"created\": \"2014-12-17T09:44:01Z\",\n      \"type\": \"authorization\",\n      \"live\": false,\n      \"description\": \"some description\",\n      \"status\": \"approved\",\n      \"country\": \"LT\",\n      \"payment_method\": \"card\",\n      \"payment_instrument\":{\n         \"card_brand\": \"Visa\",\n         \"pan\": \"4447\",\n         \"exp_year\": 2017,\n         \"exp_month\": 5,\n         \"holder\": \"John Smith\"\n      }\n   }\n]",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst GetPayment = Cardinity.getPayment()\n\nconst payments = new GetPayment(NUMBER_OF_PAYMENTS_TO_GET)\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(payments).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "finalize_payment",
+      "title": "Finalize pending payment",
+      "method": "PATCH",
+      "path": "/v1/payments/{PAYMENT_ID}",
+      "description": "> 3D Secure V2 Example Request",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Payment;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Payment\\Finalize($payment->getId(), 'PARES_RECEIVED_FROM_ACS');\n/** @type Cardinity\\Method\\Payment\\Payment */\n$payment = $client->call($method);\n\n/** @type Cardinity\\Method\\Payment\\Payment */\n$method = new Payment\\Finalize(\n    $payment->getId(), // payment object received from API call\n    $auth->getCreq(), // payment object received from API call\n    true // BOOL `true` to enable 3D secure V2 parameters\n);\n// again use same try ... catch block\ntry {\n    $payment = $client->call($method);\n}\n// same catch blocks as in Payment\\Create...",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\n/**\n * paymentId - ID of a pending payment\n * cRes - data received from ACS\n */\nResult<Payment> result = client.finalizePaymentV2(paymentId, cRes);\n\nif (result.isValid()) {\n    /** Request was valid and payment was approved. */\n    if (result.getItem().getStatus() == Payment.Status.APPROVED) {\n        UUID paymentId = result.getItem().getId();\n        // proceed with successful payment flow\n    }\n}\n\n/** Request was valid but payment was declined. */\nelse if (result.isValid()) {\n    String declineReason = result.getItem().getError();\n    // proceed with declined payment flow\n}\n\n/** Request was invalid. */\nelse {\n    CardinityError error = result.getCardinityError();\n    // log error details for debugging\n    // proceed with error handling flow\n}",
+        "curl": "curl --request PATCH https://api.cardinity.com/v1/payments/cb5e1c95-7685-4499-a2b1-ae0f28297b92 \\\n-H \"Content-Type: application/json\" \\\n-H \"Authorization: OAuth <OAuth Details>\" \\\n-d '{\n    \"cres\": \"kjhdH9sd89dsoi.......\",\n}'",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst Finalize = Cardinity.finalize()\n\n// callback listening function\napp.post('/', function (req, res) {\n    if (req.body.PaRes) {\n        // finalize 3dsv1 if `PaRes` parameter is received\n        var finalize_obj = new Finalize({\n        'id': req.body.MD,\n        'authorize_data': req.body.PaRes\n    })\n    } else if (req.body.cres) {\n        // finalize 3dsv1 if `cres` parameter is received\n        var finalize_obj = new Finalize({\n            'id': req.body.threeDSSessionData,\n            'cres': req.body.cres,\n            'threedsv2': true\n        });\n    }\n    if (finalize_obj.errors) {\n        // show errors if exist\n        res.end(JSON.stringify(finalize_obj.errors, null, 2));\n    } else {\n        client.call(finalize_obj).then(function (response) {\n            if (response.status == 'approved')  {\n                // handle successfully finished payment.\n            }\n        }).catch(function (error) {\n            // show errors if exist\n            res.end(JSON.stringify(error, null, 2));\n        });\n    }\n});"
+      }
+    },
+    {
+      "id": "create_refund",
+      "title": "Create new refund",
+      "method": "POST",
+      "path": "/v1/payments/{PAYMENT_ID}/refunds",
+      "description": "> Example Request",
+      "request_params": [
+        {
+          "name": "**amount**",
+          "type": "decimal",
+          "required": true,
+          "description": "Amount to be refunded. Only positive values are allowed. Format: `#0.00`, two decimal places precision is required."
+        },
+        {
+          "name": "**description**",
+          "type": "string",
+          "required": false,
+          "description": "Refund description provided by a merchant. Maximum length 255 characters."
+        }
+      ],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Refund;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Refund\\Create(\n    $payment->getId(),\n    10.00,\n    'my description'\n);\n/** @type Cardinity\\Method\\Refund\\Refund */\n$refund = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nRefund refund = new Refund(new BigDecimal(10));\nResult<Refund> result = client.createRefund(paymentId, refund);\n\n/** Request was valid and refund was approved. */\nif (result.isValid() && result.getItem().getStatus() == Refund.Status.APPROVED) {\n    refund = result.getItem();\n    // proceed with successful refund flow\n}\n\n/** Request was valid but refund was declined. */\nelse if (result.isValid()) {\n     String declineReason = result.getItem().getError();\n     // proceed with declined refund flow\n}\n\n/** Request was invalid. */\nelse {\n    CardinityError error = result.getCardinityError();\n    // handle error\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/90ebe1a8-ebaf-48c5-b654-19c8e6ae5368/refunds \\\n-H \"Content-Type: application/json\" \\\n-H \"Authorization: OAuth <OAuth Details>\" \\\n-d '{\n    \"amount\": \"10.00\",\n    \"description\": \"some description\"\n}'\n\n# Response JSON\n{\n   \"id\": \"25e6f869-6675-4488-bd47-ccd298f74b3f\",\n   \"amount\": \"10.00\",\n   \"currency\": \"EUR\",\n   \"type\": \"refund\",\n   \"created\": \"2015-01-16T09:05:27Z\",\n   \"live\": false,\n   \"parent_id\": \"90ebe1a8-ebaf-48c5-b654-19c8e6ae5368\",\n   \"status\": \"approved\",\n   \"description\": \"some description\"\n}",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst Refund = Cardinity.refund()\n\nconst refund = new Refund({\n    \"amount\": \"50.00\",\n    \"description\": \"some optional description\",\n    \"id\": 'PAYMENT_UUID',\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(refund).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "get_refund",
+      "title": "Get existing refund",
+      "method": "GET",
+      "path": "/v1/payments/{PAYMENT_ID}/refunds/{REFUND_ID}",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Refund;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Refund\\Get(\n    $payment->getId(),\n    $refund->getId()\n);\n/** @type Cardinity\\Method\\Refund\\Refund */\n$refund = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<Refund> result = client.getRefund(paymentId, refundId);\n\nif (result.isValid()) {\n    Refund refund = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/cb5e1c95-7685-4499-a2b1-ae0f28297b92/refunds/25e6f869-6675-4488-bd47-ccd298f74b3f \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst GetRefund = Cardinity.getRefund()\n\nconst refunds = new GetRefund({\n    \"id\": \"PAYMENT_UUID\",\n    \"refund_id\": \"REFUND_UUID\"\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(refunds).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "get_all_refunds",
+      "title": "Get all refunds",
+      "method": "GET",
+      "path": "/v1/payments/{PAYMENT_ID}/refunds",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Refund;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Refund\\GetAll(\n    $payment->getId()\n);\n$result = $client->call($method);\n/** @type Cardinity\\Method\\Refund\\Refund */\n$refund = $result[0];\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<List<Refund>> result = client.getRefunds(paymentId);\n\nif (result.isValid()) {\n    List<Refund> refunds = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/90ebe1a8-ebaf-48c5-b654-19c8e6ae5368/refunds \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"\n\n# Response JSON\n[  \n   {\n       \"id\": \"25e6f869-6675-4488-bd47-ccd298f74b3f\",\n       \"amount\": \"5.00\",\n       \"currency\": \"EUR\",\n       \"type\": \"refund\",\n       \"created\": \"2015-01-16T09:05:27Z\",\n       \"live\": false,\n       \"parent_id\": \"90ebe1a8-ebaf-48c5-b654-19c8e6ae5368\",\n       \"status\": \"approved\",\n       \"description\": \"some description\"\n   },\n   {  \n       \"id\": \"12e6f869-6675-4488-bd47-ccd298f55b3f\",\n       \"amount\": \"1.00\",\n       \"currency\": \"EUR\",\n       \"type\": \"refund\",\n       \"created\": \"2015-01-17T09:15:27Z\",\n       \"live\": false,\n       \"parent_id\": \"90ebe1a8-ebaf-48c5-b654-19c8e6ae5368\",\n       \"status\": \"approved\",\n       \"description\": \"some description\"\n   }\n]",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst GetRefund = Cardinity.getRefund()\n\nconst refund = new GetRefund({\n    \"id\": \"PAYMENT_UUID\"\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(refund).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "create_settlement",
+      "title": "Create new settlement",
+      "method": "POST",
+      "path": "/v1/payments/{PAYMENT_ID}/settlements",
+      "description": "> Example Request",
+      "request_params": [
+        {
+          "name": "**amount**",
+          "type": "decimal",
+          "required": true,
+          "description": "Amount to be settled. Only positive values are allowed. Format: `#0.00`, two decimal places precision is required."
+        },
+        {
+          "name": "**description**",
+          "type": "string",
+          "required": false,
+          "description": "Settlement description provided by a merchant. Maximum length 255 characters."
+        }
+      ],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Settlement;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Settlement\\Create(\n    $payment->getId(),\n    10.00,\n    'my description'\n);\n/** @type Cardinity\\Method\\Settlement\\Settlement */\n$result = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nSettlement settlement = new Settlement(new BigDecimal(10));\nResult<Settlement> result = client.createSettlement(paymentId, settlement);\n\n/** Request was valid and settlement was approved. */\nif (result.isValid() && result.getItem().getStatus() == Settlement.Status.APPROVED) {\n    settlement = result.getItem();\n    // proceed with successful settlement flow\n}\n\n/** Request was valid but settlement was declined. */\nelse if (result.isValid()) {\n     String declineReason = result.getItem().getError();\n     // proceed with declined settlement flow\n}\n\n/** Request was invalid. */\nelse {\n    CardinityError error = result.getCardinityError();\n    // handle error\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/90ebe1a8-ebaf-48c5-b654-19c8e6ae5368/settlements \\\n-H \"Content-Type: application/json\" \\\n-H \"Authorization: OAuth <OAuth Details>\" \\\n-d '{\n    \"amount\": \"10.00\",\n    \"description\": \"some description\"\n}'\n\n# Response JSON\n{\n   \"id\": \"25e6f869-6675-4488-bd47-ccd298f74b3f\",\n   \"amount\": \"10.00\",\n   \"currency\": \"EUR\",\n   \"type\": \"settlement\",\n   \"created\": \"2015-01-16T09:05:27Z\",\n   \"live\": false,\n   \"parent_id\": \"90ebe1a8-ebaf-48c5-b654-19c8e6ae5368\",\n   \"status\": \"approved\",\n   \"description\": \"some description\"\n}",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst Settlement = Cardinity.settlement()\n\nconst settle = new Settlement({\n    \"id\": \"PAYMENT_UUID\",\n    \"amount\": \"50.00\",\n    \"description\": \"optional description\"\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(settle).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "get_settlement",
+      "title": "Get existing settlement",
+      "method": "GET",
+      "path": "/v1/payments/{PAYMENT_ID}/settlements/{SETTLEMENT_ID}",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Settlement;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Settlement\\Get(\n    $payment->getId(),\n    $settlement->getId()\n);\n/** @type Cardinity\\Method\\Settlement\\Settlement */\n$settlement = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<Settlement> result = client.getSettlement(paymentId, settlementId);\n\nif (result.isValid()) {\n    Settlement settlement = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/cb5e1c95-7685-4499-a2b1-ae0f28297b92/settlements/25e6f869-6675-4488-bd47-ccd298f74b3f \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst GetSettlement = Cardinity.getSettlement()\n\nconst settle = new GetSettlement({\n    \"id\": \"PAYMENT_UUID\",\n    \"settlement_id\": \"SETTLEMENT_UUID\"\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(settle).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "get_all_settlements",
+      "title": "Get all settlements",
+      "method": "GET",
+      "path": "/v1/payments/{PAYMENT_ID}/settlements",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Settlement;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Settlement\\GetAll(\n    $payment->getId()\n);\n$result = $client->call($method);\n/** @type Cardinity\\Method\\Settlement\\Settlement */\n$settlement = $result[0];\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<List<Settlement>> result = client.getSettlements(paymentId);\n\nif (result.isValid()) {\n    List<Settlement> settlements = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/settlements/90ebe1a8-ebaf-48c5-b654-19c8e6ae5368/settlements \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"\n\n# Response JSON\n[  \n   {\n       \"id\": \"25e6f869-6675-4488-bd47-ccd298f74b3f\",\n       \"amount\": \"5.00\",\n       \"currency\": \"EUR\",\n       \"type\": \"settlement\",\n       \"created\": \"2015-01-16T09:05:27Z\",\n       \"live\": false,\n       \"parent_id\": \"90ebe1a8-ebaf-48c5-b654-19c8e6ae5368\",\n       \"status\": \"approved\",\n       \"description\": \"some description\"\n   }\n]",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst GetSettlement = Cardinity.getSettlement()\n\nconst settle = new GetSettlement({\n    \"id\": \"PAYMENT_UUID\"\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(settle).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "create_void",
+      "title": "Create new void",
+      "method": "POST",
+      "path": "/v1/payments/{PAYMENT_ID}/voids",
+      "description": "> Example Request",
+      "request_params": [
+        {
+          "name": "**description**",
+          "type": "string",
+          "required": false,
+          "description": "Void description provided by a merchant. Maximum length: 255 characters."
+        }
+      ],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\VoidPayment;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new VoidPayment\\Create(\n    $payment->getId(),\n    'my description'\n);\n/** @type Cardinity\\Method\\VoidPayment\\VoidPayment */\n$result = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<Void> result = client.createVoid(paymentId, new Void());\n\n/** Request was valid and void was approved. */\nif (result.isValid() && result.getItem().getStatus() == Void.Status.APPROVED) {\n    Void voidPayment = result.getItem();\n    // proceed with successful void flow\n}\n\n/** Request was valid but void was declined. */\nelse if (result.isValid()) {\n     String declineReason = result.getItem().getError();\n     // proceed with declined void flow\n}\n\n/** Request was invalid. */\nelse {\n    CardinityError error = result.getCardinityError();\n    // handle error\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/90ebe1a8-ebaf-48c5-b654-19c8e6ae5368/voids \\\n-H \"Content-Type: application/json\" \\\n-H \"Authorization: OAuth <OAuth Details>\" \\\n-d '{\n    \"description\": \"some description\"\n}'\n\n# Response JSON\n{\n   \"id\": \"25e6f869-6675-4488-bd47-ccd298f74b3f\",\n   \"type\": \"void\",\n   \"created\": \"2015-01-16T09:05:27Z\",\n   \"live\": false,\n   \"parent_id\": \"90ebe1a8-ebaf-48c5-b654-19c8e6ae5368\",\n   \"status\": \"approved\",\n   \"description\": \"some description\"\n}",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst Voids = Cardinity.voids()\n\nconst voids = new Voids({\n    \"id\": \"PAYMENT_UUID\",\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(voids).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "get_void",
+      "title": "Get existing void",
+      "method": "GET",
+      "path": "/v1/payments/{PAYMENT_ID}/voids/{VOID_ID}",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\VoidPayment;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new VoidPayment\\Get(\n    $payment->getId(),\n    $void->getId()\n);\n/** @type Cardinity\\Method\\VoidPayment\\VoidPayment */\n$void = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<Void> result = client.getVoid(paymentId, voidId);\n\nif (result.isValid()) {\n    Void voidPayment = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/cb5e1c95-7685-4499-a2b1-ae0f28297b92/voids/25e6f869-6675-4488-bd47-ccd298f74b3f \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst GetVoids = Cardinity.getVoids();\n\nconst voids = new GetVoids({\n    \"id\": \"PAYMENT_UUID\",\n    \"void_id\": \"VOID_UUID\"\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(voids).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "get_all_voids",
+      "title": "Get all voids",
+      "method": "GET",
+      "path": "/v1/payments/{PAYMENT_ID}/voids",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\VoidPayment;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new VoidPayment\\GetAll(\n    $payment->getId()\n);\n$result = $client->call($method);\n/** @type Cardinity\\Method\\VoidPayment\\VoidPayment */\n$void = $result[0];\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<List<Void>> result = client.getVoids(paymentId);\n\nif (result.isValid()) {\n    List<Void> voids = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/90ebe1a8-ebaf-48c5-b654-19c8e6ae5368/voids \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"\n\n# Response JSON\n[  \n   {\n       \"id\": \"25e6f869-6675-4488-bd47-ccd298f74b3f\",\n       \"type\": \"void\",\n       \"created\": \"2015-01-16T09:05:27Z\",\n       \"live\": false,\n       \"parent_id\": \"90ebe1a8-ebaf-48c5-b654-19c8e6ae5368\",\n       \"status\": \"approved\",\n       \"description\": \"some description\"\n   }\n]",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst Client = Cardinity.client()\nconst GetVoids = Cardinity.getVoids();\n\nconst voids = new GetVoids({\n    \"id\": \"PAYMENT_UUID\"\n})\n\nconst client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\nclient.call(voids).then(function(response){\n    // Deal with response\n}).catch(function (error){\n    // Deal with error\n});"
+      }
+    },
+    {
+      "id": "get_chargebacks",
+      "title": "Get chargebacks of a payment",
+      "method": "GET",
+      "path": "/v1/payments/{PAYMENT_ID}/chargebacks",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Chargeback;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$limit = 10;\n$method = new Chargeback\\GetAll($limit, 'your-parent-payment-id');\n/** @type Cardinity\\Method\\Chargeback\\Chargeback */\n$result = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<List<Chargeback>> result = client.getChargebacks(paymentId);\n\nif (result.isValid()) {\n    List<Chargeback> chargebacks = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/8f684056-5a8f-46ac-b02c-1133b63285a5/chargebacks \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"\n\n# Response JSON\n[\n    {\n        \"id\": \"5dd5a227-85ba-4909-b50a-613b09799a65\",\n        \"amount\": \"0.50\",\n        \"currency\": \"EUR\",\n        \"type\": \"chargeback\",\n        \"created\": \"2022-12-01T14:51:01Z\",\n        \"live\": false,\n        \"parent_id\": \"8f684056-5a8f-46ac-b02c-1133b63285a5\",\n        \"status\": \"approved\",\n        \"reason\": \"123: 456\",\n        \"description\": \"First chargeback\"\n    },\n    ...\n]",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst GetChargeback = Cardinity.getChargeback()\n\nconst getChargeback = new GetChargeback({\n    'payment_id': 'PAYMENT_UUID'\n})\n\nif (getChargeback.errors) {\n    // Deal with validation errors\n} else {\n    const client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\n    client.call(getChargeback).then(function(response){\n        // Deal with response\n    }).catch(function (error){\n        // Deal with error\n    });\n}"
+      }
+    },
+    {
+      "id": "get_chargeback",
+      "title": "Get specific chargeback",
+      "method": "GET",
+      "path": "/v1/payments/{PAYMENT_ID}/chargebacks/{CHARGEBACK_ID}",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Chargeback;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Chargeback\\Get(\n    'parent_payment_id',\n    'charegeback_id'\n);\n/** @type Cardinity\\Method\\Chargeback\\Chargeback */\n$result = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nResult<Chargeback> result = client.getChargeback(paymentId, chargebackId);\n\nif (result.isValid()) {\n    Chargeback chargeback = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.comhttp:/v1/payments/8f684056-5a8f-46ac-b02c-1133b63285a5/chargebacks/5dd5a227-85ba-4909-b50a-613b09799a6a \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"\n\n# Response JSON\n{\n    \"id\": \"5dd5a227-85ba-4909-b50a-613b09799a65\",\n    \"amount\": \"0.50\",\n    \"currency\": \"EUR\",\n    \"type\": \"chargeback\",\n    \"created\": \"2022-12-01T14:51:01Z\",\n    \"live\": false,\n    \"parent_id\": \"8f684056-5a8f-46ac-b02c-1133b63285a5\",\n    \"status\": \"approved\",\n    \"reason\": \"123: 456\",\n    \"description\": \"First chargeback\"\n}",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst GetChargeback = Cardinity.getChargeback()\n\nconst getChargeback = new GetChargeback({\n    'payment_id': 'PAYMENT_UUID',\n    'chargeback_id': 'CHARGEBACK_UUID'\n})\n\nif (getChargeback.errors) {\n    // Deal with validation errors\n} else {\n    const client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\n    client.call(getChargeback).then(function(response){\n        // Deal with response\n    }).catch(function (error){\n        // Deal with error\n    });\n}"
+      }
+    },
+    {
+      "id": "get_all_chargebacks",
+      "title": "Get all chargebacks",
+      "method": "GET",
+      "path": "/v1/chargebacks",
+      "description": "> Request Example",
+      "request_params": [],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\Chargeback;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new Chargeback\\GetAll();\n/** @type Cardinity\\Method\\Chargeback\\Chargeback */\n$result = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nint limit = 10;\nResult<List<Chargeback>> result = client.getAllChargebacks(limit);\n\nif (result.isValid()) {\n    List<Chargeback> chargebacks = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/payments/chargebacks \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"\n\n# Response JSON\n[\n    {\n        \"id\": \"5dd5a227-85ba-4909-b50a-613b09799a65\",\n        \"amount\": \"0.50\",\n        \"currency\": \"EUR\",\n        \"type\": \"chargeback\",\n        \"created\": \"2022-12-01T14:51:01Z\",\n        \"live\": false,\n        \"parent_id\": \"8f684056-5a8f-46ac-b02c-1133b63285a5\",\n        \"status\": \"approved\",\n        \"reason\": \"123: 456\",\n        \"description\": \"First chargeback\"\n    },\n    ...\n]",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst GetChargeback = Cardinity.getChargeback()\n\nconst limit = 10\nconst getChargeback = new GetChargeback(limit)\n\nif (getChargeback.errors) {\n    // Deal with validation errors\n} else {\n    const client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\n    client.call(getChargeback).then(function (response) {\n        // Deal with response\n    }).catch(function (error) {\n        // Deal with error\n    });\n}",
+        "json": "{\n    \"type\": \"https://developers.cardinity.com/api/v1/#400\",\n    \"title\": \"Validation Failed\",\n    \"status\": 400,\n    \"detail\": \"The content you've send contains 2 validation errors.\",\n    \"errors\": [\n        {\n            \"field\": \"currency\",\n            \"rejected\": \"EGR\",\n            \"message\": \"invalid or unsupported currency\"\n        },\n        {\n            \"field\": \"payment_instrument.exp_month\",\n            \"rejected\": 13,\n            \"message\": \"must be between 1 and 12\"\n        }\n    ]\n}"
+      }
+    },
+    {
+      "id": "create_payment_link",
+      "title": "Create new payment link",
+      "method": "POST",
+      "path": "/v1/paymentLinks",
+      "description": "> Example Request",
+      "request_params": [
+        {
+          "name": "**amount**",
+          "type": "decimal",
+          "required": true,
+          "description": "Amount to charge. Only positive values are allowed. Format: `#0.00`, two decimal places precision is required."
+        },
+        {
+          "name": "**currency**",
+          "type": "string",
+          "required": true,
+          "description": "Three-letter ISO currency code representing the currency of the amount."
+        },
+        {
+          "name": "**description**",
+          "type": "string",
+          "required": true,
+          "description": "Payment description provided by a merchant. Maximum length 255 characters."
+        },
+        {
+          "name": "**country**",
+          "type": "string",
+          "required": false,
+          "description": "Country of a customer obtained via geolocation services or entered manually. [ISO 3166-1](https://www.iso.org/obp/ui/#search) alpha-2 country code."
+        },
+        {
+          "name": "**expiration\\_date**",
+          "type": "datetime",
+          "required": false,
+          "description": "Inclusive expiration date of the payment link as defined in [RFC 3339 Section 5.6](https://tools.ietf.org/html/rfc3339#section-5.6). UTC timezone. Payment link will be valid for 7 days by default."
+        },
+        {
+          "name": "**multiple\\_use**",
+          "type": "boolean",
+          "required": false,
+          "description": "Specifies whether the payment link can be used for multiple payments. Default value is `false`."
+        }
+      ],
+      "code_samples": {
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\PaymentLink;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new PaymentLink\\Create([\n    'amount' => 50.00,\n    'currency' => \"USD\",\n    'description' => \"Short description for the payment link\",\n\n    'country' => \"LT\", // ISO 3166-1 alpha-2 country code.\n    'expiration_date' => \"2023-01-06T15:26:03.702Z\", //ISO 8601 datetime in UTC \n    'multiple_use' => true, //bool\n]);\n\n/** @type Cardinity\\Method\\PaymentLink\\PaymentLink */\n$result = $client->call($method);\n\n?>",
+        "java": "CardinityClient client = new CardinityClient(consumerKey, consumerSecret);\n\nPaymentLink paymentLink = new PaymentLink();\npaymentLink.setAmount(new BigDecimal(\"1.00\"));\npaymentLink.setCurrency(\"EUR\");\npaymentLink.setDescription(\"Product description\");\n\nResult<PaymentLink> result = client.createPaymentLink(paymentLink);\n\nif (result.isValid()) {\n    PaymentLink paymentLink = result.getItem();\n}\nelse {\n    CardinityError error = result.getCardinityError();\n}",
+        "curl": "curl https://api.cardinity.com/v1/paymentLinks \\\n-H \"Content-Type: application/json\" \\\n-H \"Authorization: OAuth <OAuth Details>\" \\\n-d '{  \n      \"amount\": \"1.00\",\n      \"currency\": \"EUR\",\n      \"country\": \"LT\",\n      \"description\": \"My order description\"\n    }\n}'\n\n# Response JSON\n{\n    \"id\": \"b6aca927-0a13-4b0f-8d71-d3d140143216\",\n    \"url\": \"https://checkout.cardinity.com/link/b6aca927-0a13-4b0f-8d71-d3d140143216\",\n    \"amount\": \"1.00\",\n    \"currency\": \"EUR\",\n    \"country\": \"LT\",\n    \"description\": \"My order description\",\n    \"expiration_date\": \"2023-01-06T15:26:03.702Z\",\n    \"multiple_use\": false,\n    \"enabled\": true\n}",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst PaymentLink = Cardinity.paymentLink()\n\nconst now = new Date()\nconst paymentLink = new PaymentLink({\n  'amount': '50.00',\n  'currency': 'EUR',\n  'description': 'PAYMENT_LINK_DESCRIPTION',\n  'country': 'LT',\n  'expiration_date': new Date(now.setDate(now.getDate() + 7)),//Expires 1 week from now\n  'multiple_use': true\n})\n\nif (paymentLink.errors) {\n  // Deal with validation errors\n} else {\n  const client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\n  client.call(paymentLink).then(function(response){\n    // Deal with response\n  }).catch(function (error){\n    // Deal with error\n  });\n}"
+      }
+    },
+    {
+      "id": "update_payment_link",
+      "title": "Update existing payment link",
+      "method": "PATCH",
+      "path": "/v1/paymentLinks/{PAYMENT_LINK_ID}",
+      "description": "To update a specific payment link you have to send a PATCH request providing an ID of a payment link.",
+      "request_params": [
+        {
+          "name": "**expiration\\_date**",
+          "type": "datetime",
+          "required": false,
+          "description": "Inclusive expiration date of the payment link. Payment link will be valid for 7 days by default."
+        },
+        {
+          "name": "**enabled**",
+          "type": "boolean",
+          "required": false,
+          "description": "Specifies whether the payment link is enabled."
+        }
+      ],
+      "code_samples": {
+        "curl": "curl --request PATCH https://api.cardinity.com/v1/paymentLinks/{PAYMENT_LINK_ID} \\\n-H \"Content-Type: application/json\" \\\n-H \"Authorization: OAuth <OAuth Details>\" \\\n-d '{\n    \"enabled\": false\n}'",
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\PaymentLink;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new PaymentLink\\Update(\n    $payment_link_id,\n    [\n        'expiration_date' => \"2023-01-06T15:26:03.702Z\", //ISO 8601 datetime in UTC \n        'enabled' => true,  // true or false\n    ]\n);\n\n/** @type Cardinity\\Method\\PaymentLink\\PaymentLink */\n$result = $client->call($method);\n\n?>",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst UpdatePaymentLink = Cardinity.updatePaymentLink()\n\nconst now = new Date()\nconst updatePaymentLink = new UpdatePaymentLink({\n  'id': 'PAYMENT_LINK_UUID',\n  'expiration_date': new Date(now.setDate(now.getDate() + 7)),//Expires 1 week from now\n  'enabled': true\n})\n\nif (updatePaymentLink.errors) {\n  // Deal with validation errors\n} else {\n  const client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\n  client.call(updatePaymentLink).then(function(response){\n    // Deal with response\n  }).catch(function (error){\n    // Deal with error\n  });\n}"
+      }
+    },
+    {
+      "id": "get_payment_link",
+      "title": "Get existing payment link",
+      "method": "GET",
+      "path": "/v1/paymentLinks/{PAYMENT_LINK_ID}",
+      "description": "To retrieve a specific payment link you have to send a GET request providing an ID of a payment link.",
+      "request_params": [],
+      "code_samples": {
+        "curl": "curl https://api.cardinity.com/v1/paymentLinks/{PAYMENT_LINK_ID} \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: OAuth <OAuth Details>\"",
+        "php": "<?php\n\nuse Cardinity\\Client;\nuse Cardinity\\Method\\PaymentLink;\n\n$client = Client::create([\n    'consumerKey' => 'YOUR_CONSUMER_KEY',\n    'consumerSecret' => 'YOUR_CONSUMER_SECRET',\n]);\n\n$method = new PaymentLink\\Get($linkid);\n\n/** @type Cardinity\\Method\\PaymentLink\\PaymentLink */\n$result = $client->call($method);\n\n?>",
+        "nodejs": "const Cardinity = require('cardinity-nodejs')\nconst GetPaymentLink = Cardinity.getPaymentLink()\n\nconst getPaymentLink = new GetPaymentLink({\n  'id': 'PAYMENT_LINK_UUID'\n})\n\nif (getPaymentLink.errors) {\n  // Deal with validation errors\n} else {\n  const client = new Client('YOUR_CONSUMER_KEY', 'YOUR_CONSUMER_SECRET')\n  client.call(getPaymentLink).then(function(response){\n    // Deal with response\n  }).catch(function (error){\n    // Deal with error\n  });\n}"
+      }
+    },
+    {
+      "id": "hosted_checkout",
+      "title": "Hosted Payment Page",
+      "method": "POST",
+      "path": "https://checkout.cardinity.com",
+      "description": "All requests and responses must be signed and verified using HMAC-SHA256",
+      "request_params": [],
+      "code_samples": {}
+    }
+  ]
+}

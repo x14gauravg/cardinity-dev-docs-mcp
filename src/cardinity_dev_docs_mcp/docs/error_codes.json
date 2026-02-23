@@ -1,0 +1,54 @@
+[
+  {
+    "code": "200",
+    "description": "OK -- Indicates successful retrieval of a resource. Used only in response for GET method requests."
+  },
+  {
+    "code": "201",
+    "description": "Created -- Successful creation of a resource (e.g. successful payment, refund, etc). Used in response for POST and PATCH method requests."
+  },
+  {
+    "code": "202",
+    "description": "Accepted -- Payment was submitted to system, but is not yet complete. Either there is a need for you to provide additional information or there is a delay before final confirmation."
+  },
+  {
+    "code": "400",
+    "description": "Bad Request -- Your request contains field or business logic validation errors or provided JSON is malformed."
+  },
+  {
+    "code": "401",
+    "description": "Unauthorized -- Your authorization information was missing or wrong."
+  },
+  {
+    "code": "402",
+    "description": "Request Failed -- Your request was valid but it was declined."
+  },
+  {
+    "code": "403",
+    "description": "Forbidden -- You do not have access to this resource."
+  },
+  {
+    "code": "404",
+    "description": "Not Found -- The specified resource could not be found."
+  },
+  {
+    "code": "405",
+    "description": "Method Not Allowed -- You tried to access a resource using an invalid HTTP method."
+  },
+  {
+    "code": "406",
+    "description": "Not Acceptable -- Wrong Accept headers sent in the request."
+  },
+  {
+    "code": "415",
+    "description": "Unsupported Media Type -- Wrong Content-Type headers sent in the request."
+  },
+  {
+    "code": "500",
+    "description": "Internal Server Error -- We had a problem on our end. Try again later."
+  },
+  {
+    "code": "503",
+    "description": "Service Unavailable -- We're temporarily off-line for maintenance. Please try again later."
+  }
+]
